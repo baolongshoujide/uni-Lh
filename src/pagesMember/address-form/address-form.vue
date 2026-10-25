@@ -131,78 +131,77 @@ onLoad(async () => {
   </view>
   <!-- 提交按钮 -->
   <button @tap="OnSubmit" class="button">保存并使用</button>
-  /template>
-
-  <style lang="scss" scoped>
-    :global(page) {
-      background-color: #080c18;
-    }
-
-    .content {
-      margin: 20rpx 20rpx 0;
-      padding: 0 20rpx;
-      border-radius: 10rpx;
-      background-color: rgba(20, 30, 50, 0.75);
-
-      .form-item,
-      :deep(.uni-forms-item) {
-        display: flex;
-        align-items: center;
-        min-height: 96rpx;
-        padding: 25rpx 10rpx 40rpx;
-        background-color: rgba(20, 30, 50, 0.75);
-        font-size: 28rpx;
-        border-bottom: 1rpx solid rgba(0, 184, 255, 0.2);
-        position: relative;
-        margin-bottom: 0;
-
-        // 调整 uni-forms 样式
-        :deep(.uni-forms-item__content) {
-          display: flex;
-        }
-
-        :deep(.uni-forms-item__error) {
-          margin-left: 200rpx;
-        }
-
-        &:last-child {
-          border: none;
-        }
-
-        .label {
-          width: 200rpx;
-          color: #e8f2ff;
-        }
-
-        .input {
-          flex: 1;
-          display: block;
-          height: 46rpx;
-        }
-
-        .switch {
-          position: absolute;
-          right: -20rpx;
-          transform: scale(0.8);
-        }
-
-        .picker {
-          flex: 1;
-        }
-
-        .placeholder {
-          color: #96a8c2;
-        }
-      }
-    }
-
-    .button {
-      height: 80rpx;
-      margin: 30rpx 20rpx;
-      color: #fff;
-      border-radius: 80rpx;
-      font-size: 30rpx;
-      background-color: #00b8ff;
-    }
-  </style>
 </template>
+
+<style lang="scss" scoped>
+:global(page) {
+  background-color: #080c18;
+}
+
+.content {
+  margin: 20rpx 20rpx 0;
+  padding: 0 20rpx;
+  border-radius: 10rpx;
+  background-color: rgba(20, 30, 50, 0.75);
+
+  .form-item,
+  :deep(.uni-forms-item) {
+    display: flex;
+    align-items: center;
+    min-height: 96rpx;
+    padding: 25rpx 10rpx 40rpx;
+    background-color: rgba(20, 30, 50, 0.75);
+    font-size: 28rpx;
+    border-bottom: 1rpx solid rgba(0, 184, 255, 0.2);
+    position: relative;
+    margin-bottom: 0;
+
+    // 调整 uni-forms 样式
+    :deep(.uni-forms-item__content) {
+      display: flex;
+    }
+
+    :deep(.uni-forms-item__error) {
+      margin-left: 200rpx;
+    }
+
+    &:last-child {
+      border: none;
+    }
+
+    .label {
+      width: 200rpx;
+      color: #e8f2ff;
+    }
+
+    .input {
+      flex: 1;
+      display: block;
+      height: 46rpx;
+    }
+
+    .switch {
+      position: absolute;
+      right: -20rpx;
+      transform: scale(0.8);
+    }
+
+    .picker {
+      flex: 1;
+    }
+
+    .placeholder {
+      color: #96a8c2;
+    }
+  }
+}
+
+.button {
+  height: 80rpx;
+  margin: 30rpx 20rpx;
+  color: #fff;
+  border-radius: 80rpx;
+  font-size: 30rpx;
+  background-color: #00b8ff;
+}
+</style>

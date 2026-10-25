@@ -237,7 +237,7 @@
   </view>
 </template>
 <style lang="scss" scoped>
-/* #ifdef H5 */
+/* #ifdef H5 ||APP-PLUS */
 @import '@/components/style/LhSwiper.scss';
 @import './category.scss';
 

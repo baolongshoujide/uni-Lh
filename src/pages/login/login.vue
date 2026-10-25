@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { getLoginWxMinSimpleAPI } from '@/services/login'
+import { getLoginWxMinSimpleAPI, postLoginAPI } from '@/services/login'
 import type { LoginResult } from '@/types/member'
 import { useMemberStore } from '@/stores'
+import { ref } from 'vue'
 
 // #ifdef MP-WEIXIN
 // 企业级登录（个人用户不开放）
@@ -18,6 +19,16 @@ const onGetPhoneNumberSimple = async () => {
   const res = await getLoginWxMinSimpleAPI('13000000000')
   ToLogin(res.result)
 }
+
+// #ifdef H5
+const form = ref({ account: '13123456789', password: '123456' })
+const onConfirm = async () => {
+  const res = await postLoginAPI({ account: form.value.account, password: form.value.password })
+  console.log(res)
+  ToLogin(res.result)
+}
+// #endif
+
 // 登陆成功后的跳转功能
 const ToLogin = (memberDetail: LoginResult) => {
   uni.showToast({
@@ -40,9 +51,9 @@ const ToLogin = (memberDetail: LoginResult) => {
     <view class="login">
       <!-- 网页端表单登录 -->
       <!-- #ifdef H5 -->
-      <input class="input" type="text" placeholder="请输入用户名/手机号码" />
-      <input class="input" type="text" password placeholder="请输入密码" />
-      <button class="button phone">登录</button>
+      <input class="input" type="text" v-model="form.account" placeholder="请输入用户名/手机号码" />
+      <input class="input" type="text" v-model="form.password" password placeholder="请输入密码" />
+      <button class="button phone" @tap="onConfirm">登录</button>
       <!-- #endif -->
 
       <!-- 小程序端授权登录 -->

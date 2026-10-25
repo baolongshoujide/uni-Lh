@@ -14,3 +14,7 @@ export const getLoginWxMinAPI = (data: LoginParams) => {
 export const getLoginWxMinSimpleAPI = (phoneNumber: string) => {
   return http.post<LoginResult>('/login/wxMin/simple', { phoneNumber })
 }
+
+export const postLoginAPI = (data: { account: string; password: string }) => {
+  return http.post<LoginResult>('/login', data)
+}
