@@ -16,37 +16,55 @@ const getMemberProfile = async () => {
   memberProfile.value = res.result
 }
 // 修改头像
+const uploadFile = (tempFilePath: string) => {
+  uni.uploadFile({
+    url: '/member/profile/avatar',
+    name: 'file',
+    filePath: tempFilePath,
+    success: (a) => {
+      if (a.statusCode === 200) {
+        const avator = JSON.parse(a.data).result.avator
+        memberProfile.value!.avatar = avator
+        memberStore.profile!.avatar = avator
+        uni.showToast({
+          title: '更新成功',
+          icon: 'success',
+          mask: true,
+        })
+      } else {
+        uni.showToast({
+          title: '服务器更新中，功能暂停使用~',
+          icon: 'none',
+          duration: 3000,
+        })
+      }
+    },
+  })
+}
+
 const onAvatorChange = () => {
+  // #ifdef MP-WEIXIN
   uni.chooseMedia({
     count: 1,
     mediaType: ['image'],
     success: (res) => {
+      console.log(res)
+
       const { tempFilePath } = res.tempFiles[0]
-      uni.uploadFile({
-        url: 'http://pcapi-xiaotuxian-front-devtest.itheima.net/member/profile/avatar',
-        name: 'file',
-        filePath: tempFilePath,
-        success: (a) => {
-          if (a.statusCode === 200) {
-            const avator = JSON.parse(a.data).result.avator
-            memberProfile.value!.avatar = avator
-            memberStore.profile!.avatar = avator
-            uni.showToast({
-              title: '更新成功',
-              icon: 'success',
-              mask: true,
-            })
-          } else {
-            uni.showToast({
-              title: '服务器更新中，功能暂停使用~',
-              icon: 'none',
-              duration: 3000,
-            })
-          }
-        },
-      })
+      uploadFile(tempFilePath)
     },
   })
+  // #endif
+  // #ifdef H5 || APP-PLUS
+  uni.chooseImage({
+    count: 1,
+    success: (res) => {
+      console.log(res)
+      const tempFilePath = res.tempFilePaths[0]
+      uploadFile(tempFilePath)
+    },
+  })
+  // #endif
 }
 // 修改单选框
 const OnGenderChange: UniHelper.RadioGroupOnChange = (ev) => {
